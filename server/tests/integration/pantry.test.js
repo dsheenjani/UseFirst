@@ -67,6 +67,25 @@ describe('pantry API', () => {
     expect(await (await import('../../src/models/PantryItem.js')).default.countDocuments()).toBe(0);
   });
 
+  it('accepts the exact 3650-day expiry boundary and rejects 3651 days', async () => {
+    const exact = await createItem({
+      body: {
+        purchasedOn: getToday(),
+        expiresOn: addCalendarDays(getToday(), 3650),
+      },
+    });
+    const tooFar = await createItem({
+      name: 'Salt',
+      body: {
+        purchasedOn: getToday(),
+        expiresOn: addCalendarDays(getToday(), 3651),
+      },
+    });
+
+    expect(exact.status).toBe(201);
+    expect(tooFar.status).toBe(400);
+  });
+
   it('filters, paginates, and summarizes batches by expiry status', async () => {
     await createItem({
       name: 'Milk',

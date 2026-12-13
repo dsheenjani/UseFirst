@@ -113,6 +113,8 @@ Pantry, shopping, and waste reads are filtered by the current user's id. A priva
 
 Stored quantities are positive whole numbers, bounded at 1,000,000 base units. `toBaseQuantity(value, unit, baseUnit)` allows `g`/`kg`, `ml`/`l`, and `pcs`/`pcs`; kg and l multiply by 1,000. It rounds and then rejects any conversion whose difference from an integer is at least `0.000001`. This means a fractional gram or millilitre is invalid, while input such as 1.5 kg becomes 1,500 g. Incompatible dimensions fail validation.
 
+The tolerance is intentional: 1.0000001 g converts to 1 g because the difference from the rounded result is below `0.000001`, while 1.0000011 g is rejected because the difference reaches the threshold. `NaN`, infinity and values outside 1–1,000,000 are rejected.
+
 ### Expiry status
 
 `getExpiryInfo` compares ISO calendar-day strings using Luxon in UTC date arithmetic after the application has selected today's date in `APP_TIMEZONE`. Negative `daysLeft` means expired; day zero through `USE_SOON_DAYS` inclusive is use-soon; later is fresh. Expired batches are excluded from recipe availability and cooking. A same-day batch remains usable by this rule.
@@ -126,6 +128,8 @@ urgency_i = (USE_SOON_DAYS + 1 - daysLeft) / (USE_SOON_DAYS + 1)
 score = round(0.7 * coverage + 0.3 * mean(urgency_i), 3)
 matchPercent = round(coverage * 100)
 ```
+
+Here `mean(urgency_i)` is calculated as the sum of eligible non-staple urgency values divided by the total number of non-staple recipe lines. A missing or fresh ingredient contributes zero but remains in the denominator.
 
 No non-staple lines yields coverage 1 and urgency 0. Suggestions filter by `minMatch` (default 1), can exclude partial recipes, and sort cookable first, then score descending, cook time ascending, and title ascending. Staples do not count as missing and are never deducted.
 

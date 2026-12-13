@@ -54,3 +54,31 @@ No authentication code was weakened and no database reset or demo reseed was req
 **Tests:** Final client Vitest run passed 6 test files / 16 tests. The complete server and client run passed 56 server tests and 16 client tests (72 total). The Playwright M1-M18 suite passed 18/18 after the cache fix. Browser verification covered Demo login, Guest login, Demo-to-Guest account switching, Guest refresh/session persistence, and logout.
 
 **Rejected recommendations:** No shared validation architecture refactor, no ranking formula change, no quantity summation in waste summaries, and no explicit CSRF architecture were justified at this stage.
+
+## Activity 2 - Core algorithms, expiry, ranking and FEFO
+
+**Status: Complete. Genuine CodeZero review independently verified; focused regressions added.**
+
+**Objective:** Review quantity conversion, calendar expiry, recipe ranking, availability and FEFO.
+
+**Genuine findings:**
+
+- Quantity conversion, epsilon rounding, integer base units and incompatible-unit rejection were confirmed as intentionally implemented.
+- Calendar-day expiry and same-day usability were confirmed.
+- The ranking urgency denominator includes every non-staple recipe line.
+- FEFO ordering and equal-expiry tie-breaking were confirmed.
+- Multi-ingredient planning needed a database-backed regression assertion.
+
+**Independently confirmed and changed:**
+
+- Added unit boundary coverage for exact 1,000,000, fractional pieces, accepted/rejected epsilon values, NaN and Infinity.
+- Added expiry coverage for invalid dates, leap/non-leap dates, zero and negative use-soon thresholds.
+- Added an exact 3,650-day pantry boundary and 3,651-day rejection integration check.
+- Added fresh-only stock, no-stock and exact ranking tie-breaker unit coverage.
+- Added exact FEFO consumption and zero-need pure-function coverage.
+- Added a two-ingredient shortage integration regression proving that sufficient inventory for the first ingredient remains unchanged when a later ingredient is insufficient.
+
+**Unchanged and rejected:** No quantity-conversion, expiry, ranking or FEFO implementation change was needed. The pure FEFO function's contract remains responsible for needed-quantity validation and batch ordering, while the service filters expired stock and owns transactions.
+
+**Tests:** Focused domain/model suites passed 38/38. Focused pantry/recipe integration suites passed 11/11.
+Final server suite passed 67/67, client suite passed 16/16, and Playwright passed 18/18. Production build passed.

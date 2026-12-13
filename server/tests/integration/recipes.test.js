@@ -148,4 +148,27 @@ describe('recipe API and cooking', () => {
     });
     expect(unchanged.quantity).toBe(300);
   });
+
+  it('plans all ingredients before writes and leaves two multi-ingredient batches unchanged on shortage', async () => {
+    const recipe = await createRecipe('Milk and Chicken', [['Milk', 200], ['Chicken', 500]]);
+    const milk = await addStock('Milk', 500, 3);
+    const chicken = await addStock('Chicken', 300, 2);
+
+    const response = await request(app).post(`/api/recipes/${recipe.body.data.id}/cook`).set('Cookie', cookie);
+    const unchangedMilk = await PantryItem.findById(milk.id);
+    const unchangedChicken = await PantryItem.findById(chicken.id);
+
+    expect(response.status).toBe(409);
+    expect(response.body.error.code).toBe('INSUFFICIENT_STOCK');
+    expect(response.body.error.details.items).toEqual([
+      expect.objectContaining({
+        name: 'Chicken',
+        required: 500,
+        available: 300,
+        missing: 200,
+      }),
+    ]);
+    expect(unchangedMilk.quantity).toBe(500);
+    expect(unchangedChicken.quantity).toBe(300);
+  });
 });

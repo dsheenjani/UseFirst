@@ -171,6 +171,8 @@ Run the seed command against a database you control before using these accounts.
 
 **Recipe ranking:** for every non-staple recipe line, coverage is `min(have, need) / need`. The final score is `0.7 * mean coverage + 0.3 * mean expiry urgency`, rounded to three decimals. In the specification worked example, coverage is `0.75`, urgency is `0.3125`, and score is `0.619`; the recipe is not cookable because Cream is missing. Staple ingredients such as salt and cooking oil are ignored, while expired batches do not contribute stock.
 
+The urgency bonus uses the number of all non-staple recipe lines as its denominator, including missing and fresh ingredients. Only stock with an earliest batch inside the use-soon window contributes a non-zero urgency value.
+
 **FEFO deduction:** when cooking, the earliest non-expired batch of each ingredient is consumed first, then the next earliest batch. Equal expiry dates are ordered by creation time. For example, 300 ml of milk expiring in one day and 500 ml expiring in four days can satisfy a 600 ml requirement by fully consuming the first batch and leaving 200 ml in the second.
 
 **Transactions:** cooking, discarding, and moving a purchased shopping line into the pantry use MongoDB sessions and transactions. This prevents a stock update or waste record from being committed while a second ingredient is short or a later transaction step fails.
@@ -185,7 +187,7 @@ npm run test:e2e
 npm run build
 ```
 
-Current automated results: server **13 test files / 56 tests passed**; client **6 test files / 16 tests passed**; total **72 unit/component/integration tests**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
+Current automated results: server **13 test files / 67 tests passed**; client **6 test files / 16 tests passed**; total **83 unit/component/integration tests**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
 
 ## Screenshots
 

@@ -27,4 +27,17 @@ describe('toBaseQuantity', () => {
   it('lists only valid units for a base unit', () => {
     expect(unitsForBaseUnit('ml')).toEqual(['ml', 'l']);
   });
+
+  it('handles upper bounds and epsilon boundaries without changing the tolerance contract', () => {
+    expect(toBaseQuantity(1000000, 'g', 'g')).toBe(1000000);
+    expect(() => toBaseQuantity(1000000.0001, 'g', 'g')).toThrow(RangeError);
+    expect(toBaseQuantity(1.0000001, 'g', 'g')).toBe(1);
+    expect(() => toBaseQuantity(1.0000011, 'g', 'g')).toThrow(RangeError);
+    expect(() => toBaseQuantity(1.5, 'pcs', 'pcs')).toThrow(RangeError);
+  });
+
+  it('rejects NaN and Infinity', () => {
+    expect(() => toBaseQuantity(Number.NaN, 'g', 'g')).toThrow(RangeError);
+    expect(() => toBaseQuantity(Number.POSITIVE_INFINITY, 'g', 'g')).toThrow(RangeError);
+  });
 });

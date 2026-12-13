@@ -70,4 +70,48 @@ describe('recipe ranking', () => {
     expect(rankSuggestions(recipes, pantry, '2026-12-13', 3, { includePartial: false })
       .every(({ cookable }) => cookable)).toBe(true);
   });
+
+  it('gives fresh-only stock coverage without urgency', () => {
+    const freshRecipe = {
+      ingredients: [{ ingredient: ingredients.tomato, quantity: 100 }],
+    };
+    const result = rankRecipe(freshRecipe, [
+      { ingredient: 'tomato', quantity: 100, expiresOn: '2026-12-20' },
+    ], '2026-12-13', 3);
+
+    expect(result.coverage).toBe(1);
+    expect(result.urgencyBonus).toBe(0);
+    expect(result.score).toBe(0.7);
+    expect(result.cookable).toBe(true);
+  });
+
+  it('returns zero coverage and a shortfall for no stock', () => {
+    const result = rankRecipe({
+      ingredients: [{ ingredient: ingredients.cream, quantity: 100 }],
+    }, [], '2026-12-13', 3);
+
+    expect(result.coverage).toBe(0);
+    expect(result.urgencyBonus).toBe(0);
+    expect(result.score).toBe(0);
+    expect(result.matchPercent).toBe(0);
+    expect(result.cookable).toBe(false);
+  });
+
+  it('breaks ranking ties by cook time and title', () => {
+    const lines = [{ ingredient: ingredients.onion, quantity: 100 }];
+    const recipes = [
+      { title: 'Zulu', cookTimeMinutes: 10, ingredients: lines },
+      { title: 'Alpha', cookTimeMinutes: 15, ingredients: lines },
+      { title: 'Bravo', cookTimeMinutes: 10, ingredients: lines },
+    ];
+    const ranked = rankSuggestions(recipes, [
+      { ingredient: 'onion', quantity: 100, expiresOn: '2026-12-20' },
+    ], '2026-12-13', 3);
+
+    expect(ranked.map(({ recipe: rankedRecipe }) => rankedRecipe.title)).toEqual([
+      'Bravo',
+      'Zulu',
+      'Alpha',
+    ]);
+  });
 });

@@ -28,4 +28,15 @@ describe('planDeduction', () => {
     ];
     expect(planDeduction(tied, 100).steps[0].batchId).toBe('older');
   });
+
+  it('consumes an exact quantity and leaves no remaining batch', () => {
+    expect(planDeduction([batches[1]], 300)).toEqual({
+      shortfall: 0,
+      steps: [{ batchId: 'earlier', taken: 300, remaining: 0 }],
+    });
+  });
+
+  it('returns no consumption for a zero need', () => {
+    expect(planDeduction(batches, 0)).toEqual({ shortfall: 0, steps: [] });
+  });
 });

@@ -15,4 +15,21 @@ describe('getExpiryInfo', () => {
   it('crosses the year boundary in calendar days', () => {
     expect(getExpiryInfo('2027-01-01', '2026-12-31', 3).daysLeft).toBe(1);
   });
+
+  it('rejects invalid dates and invalid use-soon thresholds', () => {
+    expect(() => getExpiryInfo('2026-02-30', '2026-12-13', 3)).toThrow(RangeError);
+    expect(() => getExpiryInfo('2026-12-13', '2026-02-30', 3)).toThrow(RangeError);
+    expect(() => getExpiryInfo('2026-12-13', '2026-12-13', -1)).toThrow(RangeError);
+  });
+
+  it('supports a zero use-soon threshold and leap-year boundaries', () => {
+    expect(getExpiryInfo('2028-02-29', '2028-02-28', 0)).toEqual({
+      daysLeft: 1,
+      status: 'fresh',
+    });
+    expect(getExpiryInfo('2028-02-28', '2028-02-28', 0)).toEqual({
+      daysLeft: 0,
+      status: 'use_soon',
+    });
+  });
 });
