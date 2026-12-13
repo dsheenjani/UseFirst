@@ -8,6 +8,8 @@ import { ToastProvider } from './components/common/Toast.jsx';
 import { setUnauthorizedHandler } from './api/http.js';
 import styles from './pages/NotFoundPage.module.css';
 import HomePage from './pages/HomePage.jsx';
+import PantryPage from './pages/PantryPage.jsx';
+import PantryFormPage from './pages/PantryFormPage.jsx';
 
 function NotFound() {
   return <main className={styles.notFound}><h1>That page isn’t here.</h1><p>Let’s get you back to your kitchen.</p><Link className="button button-primary" to="/">Go to home</Link></main>;
@@ -34,6 +36,9 @@ function RoutesContent() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
+          <Route path="pantry" element={<PantryPage />} />
+          <Route path="pantry/new" element={<PantryFormPage />} />
+          <Route path="pantry/:id/edit" element={<PantryFormPage />} />
         </Route>
       </Route>
       <Route path="/404" element={<NotFound />} />

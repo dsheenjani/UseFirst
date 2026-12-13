@@ -1,0 +1,12 @@
+.picker { position: relative; }
+.inputWrap { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--color-border); border-radius: var(--radius-input); background: white; color: var(--color-muted); }
+.inputWrap:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary-soft); }
+.inputWrap input { width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; color: var(--color-text); background: transparent; }
+.inputWrap input:focus-visible { outline: 0; }
+.inputWrap input:disabled { color: var(--color-muted); }
+.options { position: absolute; z-index: 8; top: calc(100% + 5px); right: 0; left: 0; max-height: 260px; overflow: auto; margin: 0; padding: 5px; list-style: none; border: 1px solid var(--color-border); border-radius: 12px; background: white; box-shadow: var(--shadow-card); }
+.options li button { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; text-align: left; border: 0; border-radius: 8px; background: transparent; }
+.options li button span { display: grid; }
+.options small { color: var(--color-muted); font-size: .79rem; text-transform: capitalize; }
+.options li button:hover, .options .active button { background: var(--color-bg); }
+.message { display: flex; min-height: 42px; align-items: center; gap: 7px; padding: 8px 10px; color: var(--color-muted); font-size: .9rem; }
