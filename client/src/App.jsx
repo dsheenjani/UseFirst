@@ -14,6 +14,8 @@ import CookPage from './pages/CookPage.jsx';
 import RecipesPage from './pages/RecipesPage.jsx';
 import RecipeDetailPage from './pages/RecipeDetailPage.jsx';
 import RecipeFormPage from './pages/RecipeFormPage.jsx';
+import ShoppingPage from './pages/ShoppingPage.jsx';
+import WastePage from './pages/WastePage.jsx';
 
 function NotFound() {
   return <main className={styles.notFound}><h1>That page isn’t here.</h1><p>Let’s get you back to your kitchen.</p><Link className="button button-primary" to="/">Go to home</Link></main>;
@@ -48,6 +50,8 @@ function RoutesContent() {
           <Route path="recipes/new" element={<RecipeFormPage />} />
           <Route path="recipes/:id" element={<RecipeDetailPage />} />
           <Route path="recipes/:id/edit" element={<RecipeFormPage />} />
+          <Route path="shopping" element={<ShoppingPage />} />
+          <Route path="waste" element={<WastePage />} />
         </Route>
       </Route>
       <Route path="/404" element={<NotFound />} />
