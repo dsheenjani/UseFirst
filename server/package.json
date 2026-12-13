@@ -7,7 +7,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed:reference": "node scripts/seed-reference.js",
-    "seed": "node scripts/seed-demo.js",
+    "seed": "node scripts/seed-reference.js",
     "db:check": "node scripts/check-db.js",
     "build": "node --check src/server.js",
     "test": "vitest run",
