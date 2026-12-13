@@ -14,7 +14,7 @@ function validationError(field, message) {
   return new AppError(400, 'VALIDATION_ERROR', 'The supplied data is invalid.', [{ field, message }]);
 }
 
-function serializePantryItem(item) {
+export function serializePantryItem(item) {
   const ingredient = item.ingredient;
   const { daysLeft, status } = getExpiryInfo(item.expiresOn, getToday(), env.USE_SOON_DAYS);
   return {
