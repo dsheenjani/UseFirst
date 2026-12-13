@@ -1,0 +1,98 @@
+export default [
+  {
+    title: 'Tomato Onion Omelette', servings: 1, cookTimeMinutes: 10,
+    tags: ['quick', 'breakfast', 'high-protein'],
+    ingredients: [['Egg', 3], ['Onion', 50], ['Tomato', 60], ['Green Chilli', 5], ['Cooking Oil', 15], ['Salt', 2]],
+    steps: ['Chop the onion, tomato, and green chilli.', 'Beat the eggs with salt, then fold in the chopped vegetables.', 'Heat oil in a pan and cook the mixture until set on both sides.'],
+  },
+  {
+    title: 'Paneer Butter Masala', servings: 3, cookTimeMinutes: 35,
+    tags: ['vegetarian', 'dinner'],
+    ingredients: [['Paneer', 200], ['Tomato', 300], ['Onion', 100], ['Butter', 30], ['Cream', 50], ['Garam Masala', 3], ['Red Chilli Powder', 3], ['Salt', 4]],
+    steps: ['Chop the paneer, onion, and tomatoes.', 'Cook onion and tomato in butter until soft, then stir in the spices and salt.', 'Blend the sauce, return it to the pan, add paneer and cream, and simmer until hot.'],
+  },
+  {
+    title: 'Aloo Gobi', servings: 3, cookTimeMinutes: 35,
+    tags: ['vegetarian', 'dinner'],
+    ingredients: [['Potato', 250], ['Cauliflower', 300], ['Onion', 100], ['Tomato', 100], ['Turmeric Powder', 2], ['Coriander Powder', 3], ['Cumin Seeds', 2], ['Cooking Oil', 30], ['Salt', 4]],
+    steps: ['Cut the potato, cauliflower, onion, and tomato into bite-sized pieces.', 'Toast cumin seeds in oil, then cook the onion with turmeric and coriander.', 'Add the vegetables, tomato, and salt; cover and cook until tender.'],
+  },
+  {
+    title: 'Dal Tadka', servings: 3, cookTimeMinutes: 40,
+    tags: ['vegetarian', 'dinner'],
+    ingredients: [['Toor Dal', 150], ['Onion', 80], ['Tomato', 100], ['Garlic', 15], ['Cumin Seeds', 2], ['Turmeric Powder', 2], ['Red Chilli Powder', 2], ['Ghee', 15], ['Salt', 4]],
+    steps: ['Rinse the dal and simmer it with turmeric until soft.', 'Fry cumin and garlic in ghee, then add onion, tomato, chilli, and salt.', 'Stir the tempering into the cooked dal and simmer briefly.'],
+  },
+  {
+    title: 'Veg Fried Rice', servings: 2, cookTimeMinutes: 25,
+    tags: ['quick', 'vegetarian', 'dinner'],
+    ingredients: [['Basmati Rice', 200], ['Carrot', 80], ['Capsicum', 80], ['Green Peas', 50], ['Onion', 60], ['Garlic', 10], ['Soy Sauce', 20], ['Cooking Oil', 20], ['Salt', 3]],
+    steps: ['Cook the rice until tender and let it cool slightly.', 'Stir-fry chopped carrot, capsicum, peas, onion, and garlic in oil.', 'Add the rice, soy sauce, and salt; toss over high heat until combined.'],
+  },
+  {
+    title: 'Egg Curry', servings: 2, cookTimeMinutes: 35,
+    tags: ['dinner', 'high-protein'],
+    ingredients: [['Egg', 4], ['Onion', 150], ['Tomato', 200], ['Ginger', 10], ['Garlic', 10], ['Turmeric Powder', 2], ['Garam Masala', 3], ['Red Chilli Powder', 3], ['Cooking Oil', 25], ['Salt', 4]],
+    steps: ['Boil and peel the eggs.', 'Cook onion, ginger, and garlic in oil; add tomato and spices and cook until soft.', 'Add water and salt to make a sauce, then simmer the eggs in it.'],
+  },
+  {
+    title: 'Palak Paneer', servings: 3, cookTimeMinutes: 35,
+    tags: ['vegetarian', 'dinner'],
+    ingredients: [['Spinach', 300], ['Paneer', 200], ['Onion', 80], ['Tomato', 80], ['Garlic', 10], ['Cumin Seeds', 2], ['Cream', 30], ['Salt', 4]],
+    steps: ['Blanch the spinach briefly and blend it into a smooth puree.', 'Fry cumin, onion, garlic, and tomato until soft, then stir in the spinach.', 'Add paneer, cream, and salt; simmer gently until warmed through.'],
+  },
+  {
+    title: 'Poha', servings: 2, cookTimeMinutes: 20,
+    tags: ['quick', 'breakfast', 'vegetarian'],
+    ingredients: [['Poha', 150], ['Onion', 80], ['Potato', 80], ['Peanuts', 30], ['Green Chilli', 5], ['Turmeric Powder', 2], ['Mustard Seeds', 2], ['Lemon', 1], ['Coriander Leaves', 10], ['Cooking Oil', 15], ['Salt', 3]],
+    steps: ['Rinse the poha briefly and drain it.', 'Toast mustard seeds and peanuts in oil, then cook the onion, potato, chilli, and turmeric until tender.', 'Fold in poha and salt; warm through and finish with lemon and coriander.'],
+  },
+  {
+    title: 'Masala Chai', servings: 1, cookTimeMinutes: 10,
+    tags: ['quick', 'beverage', 'vegetarian'],
+    ingredients: [['Milk', 200], ['Tea Leaves', 5], ['Sugar', 10], ['Ginger', 5]],
+    steps: ['Bring milk and a little water to a gentle boil with crushed ginger.', 'Add tea leaves and sugar, then simmer for a few minutes.', 'Strain into a cup and serve hot.'],
+  },
+  {
+    title: 'Chana Masala', servings: 3, cookTimeMinutes: 45,
+    tags: ['vegetarian', 'dinner'],
+    ingredients: [['Chickpeas', 200], ['Onion', 120], ['Tomato', 150], ['Ginger', 10], ['Garlic', 10], ['Coriander Powder', 3], ['Garam Masala', 3], ['Red Chilli Powder', 2], ['Cooking Oil', 25], ['Salt', 4]],
+    steps: ['Soak and cook the chickpeas until tender.', 'Cook onion, ginger, and garlic in oil; add tomato and spices and soften into a masala.', 'Stir in the chickpeas, salt, and a little cooking water; simmer until thick.'],
+  },
+  {
+    title: 'Rajma Masala', servings: 3, cookTimeMinutes: 50,
+    tags: ['vegetarian', 'dinner'],
+    ingredients: [['Rajma', 200], ['Onion', 120], ['Tomato', 200], ['Ginger', 10], ['Garlic', 10], ['Garam Masala', 3], ['Turmeric Powder', 2], ['Red Chilli Powder', 2], ['Cooking Oil', 25], ['Salt', 4]],
+    steps: ['Soak and pressure-cook the rajma until soft.', 'Cook onion, ginger, and garlic in oil; add tomato and the spices.', 'Add rajma, salt, and cooking liquid; simmer until the gravy thickens.'],
+  },
+  {
+    title: 'Veg Pasta', servings: 2, cookTimeMinutes: 25,
+    tags: ['quick', 'vegetarian', 'dinner'],
+    ingredients: [['Pasta', 200], ['Tomato', 200], ['Onion', 60], ['Capsicum', 60], ['Garlic', 10], ['Cheese', 30], ['Cooking Oil', 15], ['Salt', 3]],
+    steps: ['Boil the pasta in salted water until just tender, then drain.', 'Cook garlic, onion, capsicum, and chopped tomato in oil until saucy.', 'Toss the pasta with the sauce and finish with grated cheese.'],
+  },
+  {
+    title: 'Besan Chilla', servings: 2, cookTimeMinutes: 15,
+    tags: ['quick', 'breakfast', 'vegetarian'],
+    ingredients: [['Gram Flour', 100], ['Onion', 50], ['Tomato', 50], ['Green Chilli', 5], ['Coriander Leaves', 10], ['Turmeric Powder', 1], ['Cooking Oil', 15], ['Salt', 2]],
+    steps: ['Whisk gram flour with water, turmeric, and salt into a smooth batter.', 'Stir in chopped onion, tomato, chilli, and coriander.', 'Cook thin ladles of batter in an oiled pan until golden on both sides.'],
+  },
+  {
+    title: 'Curd Rice', servings: 2, cookTimeMinutes: 20,
+    tags: ['quick', 'vegetarian'],
+    ingredients: [['Basmati Rice', 150], ['Curd', 200], ['Green Chilli', 3], ['Mustard Seeds', 2], ['Coriander Leaves', 10], ['Ginger', 5], ['Salt', 3]],
+    steps: ['Cook the rice until soft, then cool it until warm.', 'Mix the rice with curd, grated ginger, and salt.', 'Toast mustard seeds and chilli briefly, stir them through, and garnish with coriander.'],
+  },
+  {
+    title: 'Chicken Curry', servings: 4, cookTimeMinutes: 50,
+    tags: ['non-vegetarian', 'dinner', 'high-protein'],
+    ingredients: [['Chicken', 500], ['Onion', 200], ['Tomato', 200], ['Ginger', 15], ['Garlic', 15], ['Curd', 50], ['Garam Masala', 4], ['Turmeric Powder', 2], ['Red Chilli Powder', 4], ['Cooking Oil', 30], ['Salt', 5]],
+    steps: ['Brown the chicken pieces in hot oil, then set them aside.', 'Cook onion, ginger, and garlic until soft; add tomato and spices.', 'Return chicken to the pan with curd and salt; cover and simmer until cooked through.'],
+  },
+  {
+    title: 'Banana Oats Porridge', servings: 1, cookTimeMinutes: 10,
+    tags: ['quick', 'breakfast', 'vegetarian'],
+    ingredients: [['Oats', 60], ['Milk', 200], ['Banana', 1], ['Sugar', 5]],
+    steps: ['Simmer the oats in milk until creamy.', 'Stir in sugar and half the sliced banana.', 'Serve warm topped with the remaining banana.'],
+  },
+];
