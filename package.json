@@ -1,0 +1,17 @@
+{
+  "name": "usefirst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A kitchen inventory and recipe assessment app",
+  "scripts": {
+    "install:all": "npm --prefix server install",
+    "dev": "npm --prefix server run dev",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "seed:reference": "npm --prefix server run seed:reference",
+    "test": "npm --prefix server test",
+    "test:watch": "npm --prefix server run test:watch",
+    "build": "npm --prefix server run build",
+    "check:db": "npm --prefix server run db:check"
+  }
+}
