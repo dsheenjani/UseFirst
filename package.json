@@ -11,10 +11,12 @@
     "seed:reference": "npm --prefix server run seed:reference",
     "test": "node scripts/run-command.mjs test",
     "test:watch": "npm --prefix server run test:watch",
+    "test:e2e": "playwright test -c playwright.config.js",
     "build": "node scripts/run-command.mjs build",
     "check:db": "npm --prefix server run db:check"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "concurrently": "^9.2.1"
   }
 }

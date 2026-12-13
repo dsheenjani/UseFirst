@@ -119,6 +119,15 @@ npm run dev
 
 Open `http://localhost:5173`. The client dev server proxies API requests to port `5000`.
 
+Before seeding a new checkout, verify the database connection:
+
+```powershell
+npm run check:db
+npm run seed
+```
+
+The Atlas project must contain an M0 or larger replica set, and the laptop or server IP must be allowlisted as an exact `/32` entry. MongoDB transactions require replica-set support.
+
 ### Configuration and other commands
 
 | Variable | Meaning |
@@ -156,20 +165,29 @@ These are seeded demonstration accounts, not production credentials. The same va
 
 Run the seed command against a database you control before using these accounts. Do not reuse these demo passwords.
 
+## Core algorithms
+
+**Recipe ranking:** for every non-staple recipe line, coverage is `min(have, need) / need`. The final score is `0.7 * mean coverage + 0.3 * mean expiry urgency`, rounded to three decimals. In the specification worked example, coverage is `0.75`, urgency is `0.3125`, and score is `0.619`; the recipe is not cookable because Cream is missing. Staple ingredients such as salt and cooking oil are ignored, while expired batches do not contribute stock.
+
+**FEFO deduction:** when cooking, the earliest non-expired batch of each ingredient is consumed first, then the next earliest batch. Equal expiry dates are ordered by creation time. For example, 300 ml of milk expiring in one day and 500 ml expiring in four days can satisfy a 600 ml requirement by fully consuming the first batch and leaving 200 ml in the second.
+
+**Transactions:** cooking, discarding, and moving a purchased shopping line into the pantry use MongoDB sessions and transactions. This prevents a stock update or waste record from being committed while a second ingredient is short or a later transaction step fails.
+
 ## Testing and build
 
 Run the root command:
 
 ```powershell
 npm test
+npm run test:e2e
 npm run build
 ```
 
-Most recently run for this documentation update: server **13 test files / 56 tests passed**; client **5 test files / 13 tests passed**. The production client build and server `node --check` build completed successfully. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). The automated tests use an in-memory MongoDB replica set; the first run may download a MongoDB binary. Browser manual checks have **not** been run; all rows in the [manual test plan](docs/manual-test-plan.md) remain `Not run`.
+Current automated results: server **13 test files / 56 tests passed**; client **5 test files / 13 tests passed**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
 
 ## Screenshots
 
-The files linked below already existed in `docs/screenshots/`; no screenshots were generated for this documentation update.
+Genuine browser screenshots are stored in `docs/screenshots/`.
 
 | Screen | Image |
 |---|---|

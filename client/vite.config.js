@@ -13,5 +13,7 @@ export default defineConfig({
     setupFiles: './src/tests/setup.js',
     css: true,
     restoreMocks: true,
+    include: ['src/**/*.test.{js,jsx}'],
+    exclude: ['e2e/**', 'node_modules/**'],
   },
 });
