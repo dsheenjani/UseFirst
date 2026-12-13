@@ -4,6 +4,7 @@ import configRoutes from './config.routes.js';
 import authRoutes from './auth.routes.js';
 import authenticate from '../middleware/authenticate.js';
 import ingredientRoutes from './ingredients.routes.js';
+import pantryRoutes from './pantry.routes.js';
 
 const router = Router();
 
@@ -12,5 +13,6 @@ router.use('/config', configRoutes);
 router.use('/auth', authRoutes);
 router.use(authenticate);
 router.use('/ingredients', ingredientRoutes);
+router.use('/pantry', pantryRoutes);
 
 export default router;
