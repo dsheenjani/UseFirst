@@ -15,3 +15,42 @@ The Demo Cook and Guest login failures were not caused by password hashing, JWT 
 Both demo password hashes and JWT sign/verify operations passed a secret-safe database diagnostic. Direct API login then succeeded for both accounts. Real browser verification confirmed Demo and Guest dashboards, 36 versus 3 pantry batches, page refresh session persistence, and logout. The normal application was restarted after verification.
 
 No authentication code was weakened and no database reset or demo reseed was required to repair the login.
+
+## Activity 1 - Architecture and request lifecycle
+
+**Status: Complete. Genuine CodeZero review received and independently verified.**
+
+**Objective:** Review frontend/backend architecture and trace login and pantry creation request lifecycles.
+
+**Genuine findings:**
+
+1. CodeZero identified that the unauthorized 401 handler cleared only `['me']`, unlike logout, which cleared the complete Query Client cache.
+2. It identified duplicate but substantially aligned frontend/backend pantry validation, with the backend remaining more authoritative.
+3. It confirmed the waste summary counts discard-log events rather than summing incompatible quantities.
+4. It identified CSRF as a possible defense-in-depth consideration rather than an established defect.
+5. It identified the documentation opportunity to describe cache boundaries and authentication state transitions.
+
+**Independently confirmed:**
+
+- The React entry point, routes, shared API transport, TanStack Query setup and Express/middleware/model/service structure broadly match the repository and [architecture documentation](architecture.md).
+- The cache finding was confirmed. The unauthorized handler in `client/src/App.jsx` previously changed only `['me']`, while logout called `queryClient.clear()`.
+- The successful-login cache shape was also found during browser verification and corrected: account data is cached as `{ user }`, matching `authApi.me` and `useAuth`.
+- Frontend pantry validation in `client/src/pages/PantryFormPage.jsx` and `client/src/utils/validators.js` agrees with core server constraints. Backend Zod/domain validation in `server/src/validators/pantry.js` and `server/src/services/pantry.service.js` remains authoritative and covers unit conversion, 1,000,000-unit bounds and the 3,650-day expiry limit.
+- The waste summary in `server/src/services/waste.service.js` uses `$count` and counts log records. This satisfies the implementation contract and is not a quantity sum.
+- The existing SameSite=Lax httpOnly JWT cookie, restricted CORS origin and JSON content-type guard do not establish a confirmed CSRF vulnerability in the current same-origin architecture. Explicit CSRF tokens were not added.
+- The recipe-ranking suggestion about `requiredCount` as the urgency denominator was not confirmed as a defect and remains an algorithm review item for Activity 2.
+
+**Files changed:**
+
+- `client/src/auth/sessionBoundary.js` - added shared session epoch and cache-boundary helpers.
+- `client/src/api/http.js` - stale 401 responses are ignored after the session epoch changes.
+- `client/src/hooks/useAuth.js` - logout now uses the shared cache boundary.
+- `client/src/components/auth/AuthPage.jsx` - login and registration establish a clean authenticated-session cache.
+- `client/src/App.jsx` - unauthorized responses use the shared cache boundary.
+- `client/src/tests/sessionBoundary.test.js` - cache isolation and stale-401 regressions.
+- `docs/architecture.md` - documents stateless cookie auth, user lookup, cache boundaries and 401 handling.
+- `docs/codezero-activity-log.md` - records this genuine activity.
+
+**Tests:** Final client Vitest run passed 6 test files / 16 tests. The complete server and client run passed 56 server tests and 16 client tests (72 total). The Playwright M1-M18 suite passed 18/18 after the cache fix. Browser verification covered Demo login, Guest login, Demo-to-Guest account switching, Guest refresh/session persistence, and logout.
+
+**Rejected recommendations:** No shared validation architecture refactor, no ranking formula change, no quantity summation in waste summaries, and no explicit CSRF architecture were justified at this stage.

@@ -70,6 +70,14 @@ Resource functions in `client/src/api/` use the shared fetch wrapper. `client/sr
 
 The layout exposes a skip link, desktop navigation, a compact bottom navigation, an account menu, and a main-content landmark. Reusable controls include accessible status labels, quantity formatting, ingredient selection, and recipe suggestion cards. Automated UI tests cover key components and form behavior; the manual plan captures wider interaction and responsive checks.
 
+### Authentication cache boundary
+
+The browser keeps the current user under the TanStack Query key `['me']`. Account-specific data uses separate query keys for pantry, recipes, suggestions, shopping, and waste. Before logout, session expiration, or a successful login/registration, `client/src/auth/sessionBoundary.js` advances a session epoch and cancels/removes the Query Client cache.
+
+The logout mutation calls `clearAuthenticatedSession` after the API cookie is cleared. The 401 handler in `client/src/App.jsx` uses the same boundary for expired or invalid sessions and redirects to `/login`. The login and registration success handlers call `establishAuthenticatedSession`, which clears previous-user data before installing the new `['me']` value.
+
+`client/src/api/http.js` records the session epoch for each request and invokes the unauthorized handler only if the epoch has not changed. This prevents an old account's delayed 401 response from clearing a newly established session. Authentication state is not stored in localStorage or in an API response body.
+
 ## Data model
 
 All schemas use Mongoose timestamps and a JSON transform that exposes `id` and omits `_id`, `__v`, and `passwordHash`. Calendar dates use checked `YYYY-MM-DD` strings to avoid treating an expiry day as a UTC instant.

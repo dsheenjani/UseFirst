@@ -6,6 +6,7 @@ import AppShell from './components/layout/AppShell.jsx';
 import { ProtectedRoute, PublicOnlyRoute } from './components/common/ProtectedRoute.jsx';
 import { ToastProvider } from './components/common/Toast.jsx';
 import { setUnauthorizedHandler } from './api/http.js';
+import { clearAuthenticatedSession } from './auth/sessionBoundary.js';
 import styles from './pages/NotFoundPage.module.css';
 import PantryPage from './pages/PantryPage.jsx';
 import PantryFormPage from './pages/PantryFormPage.jsx';
@@ -27,7 +28,7 @@ function RoutesContent() {
 
   useEffect(() => {
     setUnauthorizedHandler(() => {
-      queryClient.setQueryData(['me'], null);
+      clearAuthenticatedSession(queryClient);
       if (!['/login', '/register'].includes(window.location.pathname)) navigate('/login', { replace: true });
     });
     return () => setUnauthorizedHandler(() => {});

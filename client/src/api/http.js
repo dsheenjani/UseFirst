@@ -1,3 +1,5 @@
+import { getSessionEpoch } from '../auth/sessionBoundary.js';
+
 let unauthorizedHandler = () => {};
 
 export function setUnauthorizedHandler(handler) {
@@ -5,6 +7,7 @@ export function setUnauthorizedHandler(handler) {
 }
 
 export async function request(path, options = {}) {
+  const requestEpoch = getSessionEpoch();
   const headers = new Headers(options.headers ?? {});
   const hasBody = options.body !== undefined;
   if (hasBody && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
@@ -32,7 +35,12 @@ export async function request(path, options = {}) {
       message: error.message ?? 'Something went wrong.',
       details: error.details,
     };
-    if (response.status === 401 && !path.startsWith('/auth/login') && !path.startsWith('/auth/register')) {
+    if (
+      response.status === 401
+      && requestEpoch === getSessionEpoch()
+      && !path.startsWith('/auth/login')
+      && !path.startsWith('/auth/register')
+    ) {
       unauthorizedHandler();
     }
     throw result;

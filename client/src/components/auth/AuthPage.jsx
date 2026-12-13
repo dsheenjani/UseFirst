@@ -4,6 +4,7 @@ import { ChefHat, Eye, EyeOff } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { authApi } from '../../api/auth.js';
 import { useToast } from '../common/Toast.jsx';
+import { establishAuthenticatedSession } from '../../auth/sessionBoundary.js';
 import styles from './AuthPage.module.css';
 
 export default function AuthPage({ mode }) {
@@ -20,7 +21,7 @@ export default function AuthPage({ mode }) {
   const mutation = useMutation({
     mutationFn: (credentials) => isRegister ? authApi.register(credentials) : authApi.login(credentials),
     onSuccess: (result) => {
-      queryClient.setQueryData(['me'], result);
+      establishAuthenticatedSession(queryClient, result.data?.user ?? result.user);
       notify(isRegister ? 'Your kitchen is ready.' : 'Welcome back.');
       navigate(location.state?.from?.pathname ?? '/', { replace: true });
     },

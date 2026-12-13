@@ -185,7 +185,7 @@ npm run test:e2e
 npm run build
 ```
 
-Current automated results: server **13 test files / 56 tests passed**; client **5 test files / 13 tests passed**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
+Current automated results: server **13 test files / 56 tests passed**; client **6 test files / 16 tests passed**; total **72 unit/component/integration tests**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
 
 ## Screenshots
 
@@ -220,4 +220,4 @@ Potential additions include user-defined ingredients, recipe scaling, expiry not
 
 ## CodeZero status
 
-Pending. No CodeZero activity has been recorded in the project documentation.
+Activity 1 — Architecture and request lifecycle — complete. The genuine CodeZero review was independently verified and found a confirmed account-cache isolation defect, which is fixed; duplicate pantry validation, waste aggregation semantics and CSRF posture were assessed and no unnecessary change was justified. Details are in [the CodeZero activity log](docs/codezero-activity-log.md). Activities 2–4 remain pending until genuine responses are supplied.
