@@ -7,6 +7,7 @@ import ingredientRoutes from './ingredients.routes.js';
 import pantryRoutes from './pantry.routes.js';
 import recipeRoutes from './recipes.routes.js';
 import shoppingRoutes from './shopping.routes.js';
+import wasteRoutes from './waste.routes.js';
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use('/ingredients', ingredientRoutes);
 router.use('/pantry', pantryRoutes);
 router.use('/recipes', recipeRoutes);
 router.use('/shopping', shoppingRoutes);
+router.use('/waste', wasteRoutes);
 
 export default router;
