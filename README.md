@@ -128,6 +128,8 @@ npm run seed
 
 The Atlas project must contain an M0 or larger replica set, and the laptop or server IP must be allowlisted as an exact `/32` entry. MongoDB transactions require replica-set support.
 
+If login returns an unexpected server error, run `npm run check:db` before troubleshooting the frontend. A public-IP change can require a new exact `/32` Atlas allowlist entry, and an expired Atlas CLI session must be renewed through `atlas auth login`. Do not disable TLS verification or use a broad network allowlist.
+
 ### Configuration and other commands
 
 | Variable | Meaning |

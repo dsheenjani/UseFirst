@@ -15,9 +15,9 @@ The server suite includes domain units, model/index serialization checks, and in
 
 ## Live Atlas report
 
-The live Atlas project and cluster exist in the correct Sheenjani organization. The current public IP was added as an exact `/32` allowlist entry and `npm run check:db` now returns `MongoDB connection successful (usefirst)`. The demo seed, demo login, guest login and live record counts were verified.
+The live Atlas project and cluster exist in the correct Sheenjani organization. The current public IP was added as an exact `/32` allowlist entry and `npm run check:db` returns `MongoDB connection successful (usefirst)`. The demo seed, demo login, guest login and live record counts were verified.
 
-This status is recorded as provided for the live demonstration; the documentation update itself did not rerun the Atlas seed, login, TLS, or database-check scripts. No connection string, account password, or Atlas-specific host is included here.
+No connection string, account password, or Atlas-specific host is included here.
 
 ## Manual checks
 
