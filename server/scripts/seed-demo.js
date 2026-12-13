@@ -1,5 +1,7 @@
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { connectDatabase, disconnectDatabase } from '../src/config/db.js';
 import { addCalendarDays, getToday } from '../src/utils/today.js';
 import Ingredient from '../src/models/Ingredient.js';
@@ -24,14 +26,17 @@ async function seedUser(user, ingredientByName, demoCookId) {
   const today = getToday();
 
   await PantryItem.insertMany(pantryRows.map(([name, quantity, location, boughtDaysAgo, expiresIn]) => {
-    const purchasedOn = addCalendarDays(today, -boughtDaysAgo);
+    const ingredient = ingredientByName.get(name);
+    const purchasedOn = addCalendarDays(today, -(boughtDaysAgo ?? 0));
     return {
       user: userId,
-      ingredient: ingredientByName.get(name)._id,
+      ingredient: ingredient._id,
       quantity,
       location,
       purchasedOn,
-      expiresOn: addCalendarDays(today, expiresIn),
+      expiresOn: expiresIn === undefined
+        ? addCalendarDays(purchasedOn, ingredient.defaultShelfLifeDays)
+        : addCalendarDays(today, expiresIn),
     };
   }));
 
@@ -71,8 +76,7 @@ async function seedUser(user, ingredientByName, demoCookId) {
   return recipe;
 }
 
-async function seedDemo() {
-  await connectDatabase();
+export async function seedDemoData() {
   await seedReferenceData();
 
   const previousUsers = await User.find({
@@ -90,7 +94,7 @@ async function seedDemo() {
     await User.deleteMany({ _id: { $in: previousIds } });
   }
 
-  const ingredients = await Ingredient.find().select('_id name category baseUnit').lean();
+  const ingredients = await Ingredient.find().select('_id name category baseUnit defaultShelfLifeDays defaultLocation').lean();
   const ingredientByName = new Map(ingredients.map((ingredient) => [ingredient.name, ingredient]));
   const createdUsers = [];
 
@@ -109,14 +113,25 @@ async function seedDemo() {
     await seedUser(user, ingredientByName, demoCook._id);
   }
 
-  process.stdout.write('Demo data seeded for demo@usefirst.test and guest@usefirst.test.\n');
+  return { demoCookId: String(demoCook._id), guestId: String(createdUsers.find(({ email }) => email === 'guest@usefirst.test')._id) };
 }
 
-try {
-  await seedDemo();
-} catch (error) {
-  process.stderr.write(`Unable to seed demo data: ${error.message}\n`);
-  process.exitCode = 1;
-} finally {
-  if (mongoose.connection.readyState !== 0) await disconnectDatabase();
+async function seedDemo() {
+  await connectDatabase();
+  try {
+    await seedDemoData();
+    process.stdout.write('Demo data seeded for demo@usefirst.test and guest@usefirst.test.\n');
+  } finally {
+    await disconnectDatabase();
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  try {
+    await seedDemo();
+  } catch (error) {
+    process.stderr.write(`Unable to seed demo data: ${error.message}\n`);
+    process.exitCode = 1;
+    if (mongoose.connection.readyState !== 0) await disconnectDatabase();
+  }
 }
