@@ -1,7 +1,10 @@
 import { getExpiryInfo } from './expiry.js';
 
 function idOf(value) {
-  return String(value?.id ?? value?._id ?? value);
+  if (typeof value === 'string') return value;
+  if (value?._id) return String(value._id);
+  if (typeof value?.id === 'string') return value.id;
+  return String(value);
 }
 
 function ingredientOf(line) {
