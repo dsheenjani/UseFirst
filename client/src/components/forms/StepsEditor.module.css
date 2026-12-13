@@ -1,0 +1,9 @@
+.editor { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.number { display: grid; width: 30px; height: 30px; place-items: center; color: var(--color-primary); border-radius: 50%; background: var(--color-primary-soft); font-weight: 800; }
+.row textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 11px; resize: vertical; }
+.actions { display: flex; gap: 2px; }
+.actions button { display: grid; width: 36px; height: 36px; place-items: center; color: var(--color-muted); border: 0; border-radius: 8px; background: transparent; }
+.actions button:hover:not(:disabled) { background: var(--color-bg); }
+.editor > button { justify-self: start; }
+@media (max-width: 600px) { .row { grid-template-columns: 32px minmax(0, 1fr); } .actions { grid-column: 2; justify-self: end; } }

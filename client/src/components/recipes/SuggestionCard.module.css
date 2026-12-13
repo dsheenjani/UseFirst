@@ -1,0 +1,15 @@
+.card { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--color-border); border-radius: 16px; background: white; }
+.top { display: flex; align-items: center; gap: 11px; }
+.icon { display: grid; flex: 0 0 auto; width: 42px; height: 42px; place-items: center; color: var(--color-primary); border-radius: 12px; background: var(--color-primary-soft); }
+.title { flex: 1; min-width: 0; }
+.title a { text-decoration: none; }
+.title h2 { overflow: hidden; margin: 0; font-size: 1.07rem; text-overflow: ellipsis; white-space: nowrap; }
+.meta { display: flex; gap: 12px; margin-top: 3px; color: var(--color-muted); font-size: .82rem; }
+.meta span { display: inline-flex; align-items: center; gap: 4px; }
+.ready { display: inline-flex; align-items: center; gap: 4px; padding: 5px 8px; color: var(--color-primary); border-radius: 9px; background: var(--color-primary-soft); font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.expiring { display: flex; flex-wrap: wrap; gap: 6px; }
+.expiring span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; color: #8a4b00; border-radius: var(--radius-pill); background: #fff0d1; font-size: .77rem; }
+.missing button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 0; color: var(--color-muted); border: 0; background: transparent; font-weight: 700; }
+.missing ul { margin: 3px 0 0; padding-left: 22px; color: var(--color-muted); font-size: .89rem; }
+.card > a { justify-self: start; min-height: 42px; padding: 7px 12px; }
+@media (max-width: 520px) { .top { align-items: flex-start; } .ready { font-size: .68rem; } .title h2 { white-space: normal; } }

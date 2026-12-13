@@ -1,0 +1,5 @@
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 14px; background: white; cursor: pointer; }
+.switch span { display: grid; }
+.switch small { color: var(--color-muted); }
+.switch input { width: 48px; height: 27px; accent-color: var(--color-primary); cursor: pointer; }
+.list { display: grid; gap: 12px; }

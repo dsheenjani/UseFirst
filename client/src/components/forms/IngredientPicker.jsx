@@ -12,7 +12,6 @@ export default function IngredientPicker({ id, value, onChange, disabled = false
   const [text, setText] = useState(value?.name ?? '');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const inputRef = useRef(null);
   const term = useDebounce(text, 300);
   const { data: ingredients = [], isLoading, isError } = useIngredients(term);
 
@@ -48,7 +47,6 @@ export default function IngredientPicker({ id, value, onChange, disabled = false
         <div className={styles.inputWrap}>
           <Search size={18} aria-hidden="true" />
           <input
-            ref={inputRef}
             id={inputId}
             role="combobox"
             autoComplete="off"

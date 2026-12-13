@@ -7,9 +7,13 @@ import { ProtectedRoute, PublicOnlyRoute } from './components/common/ProtectedRo
 import { ToastProvider } from './components/common/Toast.jsx';
 import { setUnauthorizedHandler } from './api/http.js';
 import styles from './pages/NotFoundPage.module.css';
-import HomePage from './pages/HomePage.jsx';
 import PantryPage from './pages/PantryPage.jsx';
 import PantryFormPage from './pages/PantryFormPage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
+import CookPage from './pages/CookPage.jsx';
+import RecipesPage from './pages/RecipesPage.jsx';
+import RecipeDetailPage from './pages/RecipeDetailPage.jsx';
+import RecipeFormPage from './pages/RecipeFormPage.jsx';
 
 function NotFound() {
   return <main className={styles.notFound}><h1>That page isn’t here.</h1><p>Let’s get you back to your kitchen.</p><Link className="button button-primary" to="/">Go to home</Link></main>;
@@ -35,10 +39,15 @@ function RoutesContent() {
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
-          <Route index element={<HomePage />} />
+          <Route index element={<DashboardPage />} />
           <Route path="pantry" element={<PantryPage />} />
           <Route path="pantry/new" element={<PantryFormPage />} />
           <Route path="pantry/:id/edit" element={<PantryFormPage />} />
+          <Route path="cook" element={<CookPage />} />
+          <Route path="recipes" element={<RecipesPage />} />
+          <Route path="recipes/new" element={<RecipeFormPage />} />
+          <Route path="recipes/:id" element={<RecipeDetailPage />} />
+          <Route path="recipes/:id/edit" element={<RecipeFormPage />} />
         </Route>
       </Route>
       <Route path="/404" element={<NotFound />} />

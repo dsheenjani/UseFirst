@@ -1,0 +1,6 @@
+.card { display: grid; min-width: 185px; gap: 8px; padding: 16px; color: var(--color-text); border: 1px solid var(--color-border); border-radius: 15px; background: white; text-decoration: none; }
+.card:hover { border-color: #b8d5c1; }
+.category { color: var(--color-muted); font-size: .75rem; text-transform: capitalize; }
+.card strong { font-size: 1.04rem; }
+.quantity { color: var(--color-muted); }
+.location { display: inline-flex; align-items: center; gap: 4px; color: var(--color-muted); font-size: .83rem; text-transform: capitalize; }
