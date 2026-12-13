@@ -67,17 +67,51 @@ export async function addShoppingItem(userId, input) {
   const ingredient = await getIngredient(input.ingredientId);
   const quantity = convertQuantity(input.quantity, input.unit, ingredient);
   const filter = { user: userId, ingredient: ingredient._id, isBought: false };
+  const conditionalFilter = {
+    ...filter,
+    quantity: { $lte: 1000000 - quantity },
+  };
+
+  const existingItem = await ShoppingItem.findOneAndUpdate(
+    conditionalFilter,
+    { $inc: { quantity } },
+    { returnDocument: 'after', runValidators: true },
+  ).populate('ingredient', 'name baseUnit').populate('sourceRecipe', 'title');
+  if (existingItem) return { item: serializeShoppingItem(existingItem), status: 200 };
+
   const existing = await ShoppingItem.findOne(filter);
-  if (existing && existing.quantity + quantity > 1000000) {
+  if (existing) {
     throw validationError('quantity', 'Combined quantity cannot exceed 1,000,000 base units.');
   }
 
-  const item = await ShoppingItem.findOneAndUpdate(
-    filter,
-    { $inc: { quantity }, $setOnInsert: { isBought: false } },
-    { upsert: true, returnDocument: 'after', runValidators: true },
+  try {
+    const upsertResult = await ShoppingItem.findOneAndUpdate(
+      filter,
+      { $inc: { quantity }, $setOnInsert: { isBought: false } },
+      {
+        upsert: true,
+        returnDocument: 'after',
+        runValidators: true,
+        includeResultMetadata: true,
+      },
+    );
+    const createdItem = upsertResult.value;
+    await createdItem.populate('ingredient', 'name baseUnit');
+    await createdItem.populate('sourceRecipe', 'title');
+    const status = upsertResult.lastErrorObject?.updatedExisting ? 200 : 201;
+    return { item: serializeShoppingItem(createdItem), status };
+  } catch (error) {
+    if (error?.code !== 11000) throw error;
+  }
+
+  const racedItem = await ShoppingItem.findOneAndUpdate(
+    conditionalFilter,
+    { $inc: { quantity } },
+    { returnDocument: 'after', runValidators: true },
   ).populate('ingredient', 'name baseUnit').populate('sourceRecipe', 'title');
-  return { item: serializeShoppingItem(item), status: existing ? 200 : 201 };
+  if (racedItem) return { item: serializeShoppingItem(racedItem), status: 200 };
+
+  throw validationError('quantity', 'Combined quantity cannot exceed 1,000,000 base units.');
 }
 
 async function findVisibleRecipe(userId, recipeId, session) {

@@ -113,4 +113,52 @@ describe('shopping API', () => {
     expect(remaining).toHaveLength(1);
     expect(remaining[0].isBought).toBe(false);
   });
+
+  it('prevents concurrent additions from exceeding the 1,000,000-unit limit', async () => {
+    const milk = await Ingredient.findOne({ name: 'Milk' });
+    const line = await ShoppingItem.create({
+      user: userId,
+      ingredient: milk._id,
+      quantity: 999900,
+      isBought: false,
+    });
+
+    const responses = await Promise.all([
+      addItem('Milk', 100, 'ml'),
+      addItem('Milk', 100, 'ml'),
+    ]);
+    const persisted = await ShoppingItem.findById(line.id);
+
+    expect(responses.map(({ status }) => status).sort((a, b) => a - b)).toEqual([200, 400]);
+    expect(responses.find(({ status }) => status === 400).body.error.code).toBe('VALIDATION_ERROR');
+    expect(persisted.quantity).toBe(1000000);
+  });
+
+  it('handles concurrent first creations without creating duplicate open lines', async () => {
+    const responses = await Promise.all([
+      addItem('Milk', 500, 'ml'),
+      addItem('Milk', 500, 'ml'),
+    ]);
+    const lines = await ShoppingItem.find({ user: userId, isBought: false });
+
+    expect(lines).toHaveLength(1);
+    expect(lines[0].quantity).toBe(1000);
+    expect(responses.map(({ status }) => status).sort()).toEqual([200, 201]);
+  });
+
+  it('allows only one concurrent transfer for a purchased shopping line', async () => {
+    const added = await addItem('Milk', 500, 'ml');
+    await request(app).patch(`/api/shopping/${added.body.data.id}`).set('Cookie', cookie).send({
+      isBought: true,
+    });
+
+    const responses = await Promise.all([
+      request(app).post(`/api/shopping/${added.body.data.id}/move-to-pantry`).set('Cookie', cookie).send({}),
+      request(app).post(`/api/shopping/${added.body.data.id}/move-to-pantry`).set('Cookie', cookie).send({}),
+    ]);
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([201, 404]);
+    expect(await ShoppingItem.countDocuments({ _id: added.body.data.id })).toBe(0);
+    expect(await PantryItem.countDocuments({ user: userId })).toBe(1);
+  });
 });

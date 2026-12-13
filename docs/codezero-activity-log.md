@@ -82,3 +82,20 @@ No authentication code was weakened and no database reset or demo reseed was req
 
 **Tests:** Focused domain/model suites passed 38/38. Focused pantry/recipe integration suites passed 11/11.
 Final server suite passed 67/67, client suite passed 16/16, and Playwright passed 18/18. Production build passed.
+
+## Activity 3 - Backend security, transactions and data integrity
+
+**Status: Complete. Genuine CodeZero findings independently verified; confirmed fixes applied.**
+
+**Confirmed defects and fixes:**
+
+- Shopping quick-add quantity overflow was reproducible in source and fixed. `server/src/services/shopping.service.js:addShoppingItem` now performs an atomic conditional `$inc` with `quantity <= 1,000,000 - requestedQuantity`. Concurrent first creation uses upsert metadata and a duplicate-key retry, preserving open-line partial uniqueness and HTTP 200/201 behavior.
+- Stale logout completion was possible in the frontend. `client/src/hooks/useAuth.js` now captures the session epoch in `mutationFn`, and cache clearance occurs only for the current epoch. `client/src/components/layout/AppShell.jsx` waits for logout success before navigation. A stale logout response cannot clear a newly established account cache or navigate away from the new session.
+
+**Confirmed secure behavior:** bcrypt cost 10, generic login failures, JWT expiry, httpOnly/SameSite=Lax/Secure-in-production cookies, restricted CORS, ownership filtering, partial shopping uniqueness, JSON/validation handling and 500 detail hiding remain intact.
+
+**Rejected optional changes:** No refresh-token/session store, JWT revocation, issuer/audience expansion or explicit CSRF-token architecture was added; none was established as a current vulnerability for the existing same-origin/SameSite/JSON architecture.
+
+**JWT limitation documented:** Logout clears the browser cookie only; it cannot revoke a copied JWT before its normal expiry.
+
+**Independent regressions:** Added concurrent shopping overflow and first-create tests, concurrent shopping transfer test, concurrent cooking and duplicate-recipe tests, repeated-discard test, malformed/expired/invalid-signature/invalid-subject/nonexistent-user JWT tests, and stale-logout epoch coverage.

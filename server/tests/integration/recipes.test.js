@@ -171,4 +171,30 @@ describe('recipe API and cooking', () => {
     expect(unchangedMilk.quantity).toBe(500);
     expect(unchangedChicken.quantity).toBe(300);
   });
+
+  it('allows only one concurrent cooking request to consume shared stock', async () => {
+    const recipe = await createRecipe('Concurrent Milk Dish', [['Milk', 600]]);
+    await addStock('Milk', 600, 3);
+
+    const responses = await Promise.all([
+      request(app).post(`/api/recipes/${recipe.body.data.id}/cook`).set('Cookie', cookie),
+      request(app).post(`/api/recipes/${recipe.body.data.id}/cook`).set('Cookie', cookie),
+    ]);
+    const milk = await Ingredient.findOne({ name: 'Milk' });
+    const remaining = await PantryItem.find({ user: userId, ingredient: milk._id });
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([200, 409]);
+    expect(remaining).toHaveLength(0);
+  });
+
+  it('enforces the unique duplicate title index for concurrent recipe creation', async () => {
+    const responses = await Promise.all([
+      createRecipe('Concurrent Recipe', [['Milk', 500]]),
+      createRecipe('Concurrent Recipe', [['Milk', 500]]),
+    ]);
+    const recipes = await Recipe.find({ owner: userId, title: 'Concurrent Recipe' });
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([201, 409]);
+    expect(recipes).toHaveLength(1);
+  });
 });

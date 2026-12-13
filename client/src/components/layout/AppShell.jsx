@@ -26,8 +26,9 @@ export default function AppShell() {
   async function handleLogout() {
     try {
       await logout.mutateAsync();
-    } finally {
       navigate('/login', { replace: true });
+    } catch {
+      // The mutation preserves its error state; remain on the protected shell.
     }
   }
 

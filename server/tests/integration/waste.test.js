@@ -117,4 +117,25 @@ describe('waste API', () => {
     expect(months.at(-1)).toEqual({ month: localNow.toFormat('yyyy-MM'), count: 1 });
     expect(months.some(({ count }) => count === 0)).toBe(true);
   });
+
+  it('allows repeated discard requests to create only one waste record', async () => {
+    const milk = await Ingredient.findOne({ name: 'Milk' });
+    const pantry = await PantryItem.create({
+      user: userId,
+      ingredient: milk._id,
+      quantity: 250,
+      location: 'fridge',
+      purchasedOn: addCalendarDays(getToday(), -2),
+      expiresOn: getToday(),
+    });
+
+    const responses = await Promise.all([
+      request(app).post(`/api/pantry/${pantry.id}/discard`).set('Cookie', cookie).send({ reason: 'expired' }),
+      request(app).post(`/api/pantry/${pantry.id}/discard`).set('Cookie', cookie).send({ reason: 'expired' }),
+    ]);
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([200, 404]);
+    expect(await PantryItem.findById(pantry.id)).toBeNull();
+    expect(await WasteLog.countDocuments({ user: userId })).toBe(1);
+  });
 });

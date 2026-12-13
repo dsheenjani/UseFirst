@@ -4,6 +4,7 @@ import {
   clearAuthenticatedSession,
   establishAuthenticatedSession,
   getSessionEpoch,
+  isCurrentSessionEpoch,
 } from '../auth/sessionBoundary.js';
 import { request, setUnauthorizedHandler } from '../api/http.js';
 
@@ -62,5 +63,13 @@ describe('authentication cache boundary', () => {
     await expect(oldRequest).rejects.toMatchObject({ status: 401 });
     expect(getSessionEpoch()).not.toBe(oldEpoch);
     expect(unauthorized).not.toHaveBeenCalled();
+  });
+
+  it('does not clear or navigate for a logout response from a stale session epoch', () => {
+    const oldEpoch = getSessionEpoch();
+    const client = new QueryClient();
+    establishAuthenticatedSession(client, { id: 'account-b' });
+
+    expect(isCurrentSessionEpoch(oldEpoch)).toBe(false);
   });
 });

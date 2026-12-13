@@ -4,6 +4,10 @@ export function getSessionEpoch() {
   return sessionEpoch;
 }
 
+export function isCurrentSessionEpoch(epoch) {
+  return epoch === sessionEpoch;
+}
+
 function beginSessionBoundary(queryClient) {
   sessionEpoch += 1;
   void queryClient.cancelQueries();

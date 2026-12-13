@@ -177,6 +177,8 @@ The urgency bonus uses the number of all non-staple recipe lines as its denomina
 
 **Transactions:** cooking, discarding, and moving a purchased shopping line into the pantry use MongoDB sessions and transactions. This prevents a stock update or waste record from being committed while a second ingredient is short or a later transaction step fails.
 
+**Authentication limitation:** logout clears the httpOnly cookie but does not revoke a separately copied JWT before it expires. A JWT session store or refresh-token system is not implemented.
+
 ## Testing and build
 
 Run the root command:
@@ -187,7 +189,7 @@ npm run test:e2e
 npm run build
 ```
 
-Current automated results: server **13 test files / 67 tests passed**; client **6 test files / 16 tests passed**; total **83 unit/component/integration tests**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
+Current automated results: server **13 test files / 74 tests passed**; client **6 test files / 17 tests passed**; total **91 unit/component/integration tests**; Playwright **18/18 acceptance scenarios passed**. The production client build and server `node --check` build completed successfully. Root, server, and client dependency audits reported zero vulnerabilities. These facts and the live Atlas report are recorded in [test results](docs/test-results.md). Automated tests use an in-memory MongoDB replica set where required; the first run may download a MongoDB binary. Applicant manual verification remains separate and the M1–M18 rows are marked `Not run` until Sheenjani confirms them in [the manual test plan](docs/manual-test-plan.md).
 
 ## Screenshots
 

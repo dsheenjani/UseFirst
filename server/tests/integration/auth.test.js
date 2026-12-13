@@ -2,6 +2,8 @@ import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import app from '../../src/app.js';
 import User from '../../src/models/User.js';
+import jwt from 'jsonwebtoken';
+import { env } from '../../src/config/env.js';
 import { clearTestDatabase, startTestDatabase, stopTestDatabase } from '../setup/database.js';
 
 describe('authentication API', () => {
@@ -70,5 +72,26 @@ describe('authentication API', () => {
     expect(wrongPassword.status).toBe(401);
     expect(wrongPassword.body.error.message).toBe('Invalid email or password.');
     expect(wrongType.status).toBe(415);
+  });
+
+  it('rejects malformed, expired, invalid-signature and invalid-subject JWTs', async () => {
+    const malformed = await request(app).get('/api/auth/me').set('Cookie', 'usefirst_token=not-a-jwt');
+    const expired = jwt.sign({ sub: '507f1f77bcf86cd799439011' }, env.JWT_SECRET, { expiresIn: -1 });
+    const invalidSignature = jwt.sign({ sub: '507f1f77bcf86cd799439011' }, 'wrong-secret-that-is-at-least-32-chars');
+    const missingSubject = jwt.sign({}, env.JWT_SECRET, { expiresIn: '5m' });
+    const nonexistent = jwt.sign({ sub: '507f1f77bcf86cd799439011' }, env.JWT_SECRET, { expiresIn: '5m' });
+
+    const [expiredResponse, signatureResponse, subjectResponse, nonexistentResponse] = await Promise.all([
+      request(app).get('/api/auth/me').set('Cookie', `usefirst_token=${expired}`),
+      request(app).get('/api/auth/me').set('Cookie', `usefirst_token=${invalidSignature}`),
+      request(app).get('/api/auth/me').set('Cookie', `usefirst_token=${missingSubject}`),
+      request(app).get('/api/auth/me').set('Cookie', `usefirst_token=${nonexistent}`),
+    ]);
+
+    for (const response of [malformed, expiredResponse, signatureResponse, subjectResponse, nonexistentResponse]) {
+      expect(response.status).toBe(401);
+      expect(response.body.error.code).toBe('UNAUTHENTICATED');
+      expect(response.body.error.message).toBe('Authentication is required.');
+    }
   });
 });

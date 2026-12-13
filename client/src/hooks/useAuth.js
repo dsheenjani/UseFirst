@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authApi } from '../api/auth.js';
-import { clearAuthenticatedSession } from '../auth/sessionBoundary.js';
+import { clearAuthenticatedSession, getSessionEpoch, isCurrentSessionEpoch } from '../auth/sessionBoundary.js';
 
 export function useAuth() {
   const queryClient = useQueryClient();
@@ -10,9 +10,13 @@ export function useAuth() {
     retry: false,
   });
   const logout = useMutation({
-    mutationFn: authApi.logout,
-    onSuccess: () => {
-      clearAuthenticatedSession(queryClient);
+    mutationFn: async () => {
+      const epoch = getSessionEpoch();
+      await authApi.logout();
+      return epoch;
+    },
+    onSuccess: (epoch) => {
+      if (isCurrentSessionEpoch(epoch)) clearAuthenticatedSession(queryClient);
     },
   });
   return { ...me, user: me.data?.user ?? null, logout };

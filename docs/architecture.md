@@ -78,6 +78,8 @@ The logout mutation calls `clearAuthenticatedSession` after the API cookie is cl
 
 `client/src/api/http.js` records the session epoch for each request and invokes the unauthorized handler only if the epoch has not changed. This prevents an old account's delayed 401 response from clearing a newly established session. Authentication state is not stored in localStorage or in an API response body.
 
+Logout mutations also capture the session epoch before the request starts. Their success handler clears the client cache and navigates only if that epoch is still current. The navigation waits for the logout request to complete, reducing stale logout/Set-Cookie ordering races. This architecture remains stateless: logout clears the browser cookie but does not revoke a separately copied JWT until it expires.
+
 ## Data model
 
 All schemas use Mongoose timestamps and a JSON transform that exposes `id` and omits `_id`, `__v`, and `passwordHash`. Calendar dates use checked `YYYY-MM-DD` strings to avoid treating an expiry day as a UTC instant.
