@@ -2,7 +2,7 @@
 
 **Status: All four genuine activities completed.**
 
-CodeZero 2.3.2 was used for the four genuine repository reviews below. No activities were simulated or fabricated. Applicant-performed M1–M18 manual verification remains separate and outstanding until Sheenjani confirms it.
+CodeZero 2.3.2 was used for the four genuine repository reviews below. No activities were simulated or fabricated. Applicant-performed M1–M18 manual verification remains separate.
 
 ## Verified login repair context
 
@@ -14,7 +14,7 @@ No authentication code was weakened and no database reset or demo reseed was req
 
 ## Activity 1 - Architecture and request lifecycle
 
-**Status: Complete. Genuine CodeZero review received and independently verified.**
+**Status: Complete.**
 
 **Objective:** Review frontend/backend architecture and trace login and pantry creation request lifecycles.
 
@@ -53,7 +53,7 @@ No authentication code was weakened and no database reset or demo reseed was req
 
 ## Activity 2 - Core algorithms, expiry, ranking and FEFO
 
-**Status: Complete. Genuine CodeZero review independently verified; focused regressions added.**
+**Status: Complete.**
 
 **Objective:** Review quantity conversion, calendar expiry, recipe ranking, availability and FEFO.
 
@@ -81,7 +81,7 @@ At the Activity 2 completion point, the server suite passed 67/67 and the client
 
 ## Activity 3 - Backend security, transactions and data integrity
 
-**Status: Complete. Genuine CodeZero findings independently verified; confirmed fixes applied.**
+**Status: Complete.**
 
 **Confirmed defects and fixes:**
 
@@ -100,7 +100,7 @@ At the Activity 2 completion point, the server suite passed 67/67 and the client
 
 ## Activity 4 - Frontend and documentation review
 
-**Status: Complete. Genuine read-only CodeZero review; no tests or files were executed or modified during this activity.**
+**Status: Complete.**
 
 **Verified observations:**
 
