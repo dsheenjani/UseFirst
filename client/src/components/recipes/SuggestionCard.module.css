@@ -9,7 +9,7 @@
 .ready { display: inline-flex; align-items: center; gap: 4px; padding: 5px 8px; color: var(--color-primary); border-radius: 9px; background: var(--color-primary-soft); font-size: .75rem; font-weight: 800; white-space: nowrap; }
 .expiring { display: flex; flex-wrap: wrap; gap: 6px; }
 .expiring span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; color: #8a4b00; border-radius: var(--radius-pill); background: #fff0d1; font-size: .77rem; }
-.missing button { display: inline-flex; align-items: center; gap: 5px; padding: 5px 0; color: var(--color-muted); border: 0; background: transparent; font-weight: 700; }
+.missing button { display: inline-flex; min-height: 48px; align-items: center; gap: 5px; padding: 5px 0; color: var(--color-muted); border: 0; background: transparent; font-weight: 700; }
 .missing ul { margin: 3px 0 0; padding-left: 22px; color: var(--color-muted); font-size: .89rem; }
 .card > a { justify-self: start; min-height: 42px; padding: 7px 12px; }
 @media (max-width: 520px) { .top { align-items: flex-start; } .ready { font-size: .68rem; } .title h2 { white-space: normal; } }

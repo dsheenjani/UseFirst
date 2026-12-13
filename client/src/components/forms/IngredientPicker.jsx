@@ -29,7 +29,7 @@ export default function IngredientPicker({ id, value, onChange, disabled = false
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setOpen(true);
-      setActive((current) => Math.min(current + 1, ingredients.length - 1));
+      setActive((current) => Math.min(current + 1, Math.max(ingredients.length - 1, 0)));
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       setActive((current) => Math.max(current - 1, 0));
@@ -83,11 +83,10 @@ export default function IngredientPicker({ id, value, onChange, disabled = false
                 className={active === index ? styles.active : ''}
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setActive(index)}
+                onClick={() => choose(ingredient)}
               >
-                <button type="button" onClick={() => choose(ingredient)}>
-                  <span><strong>{ingredient.name}</strong><small>{ingredient.category.replaceAll('_', ' ')} · {ingredient.baseUnit}{ingredient.isStaple ? ' · kitchen staple' : ''}</small></span>
-                  {value?.id === ingredient.id && <Check size={17} />}
-                </button>
+                <span><strong>{ingredient.name}</strong><small>{ingredient.category.replaceAll('_', ' ')} · {ingredient.baseUnit}{ingredient.isStaple ? ' · kitchen staple' : ''}</small></span>
+                {value?.id === ingredient.id && <Check size={17} />}
               </li>
             ))}
             {!isLoading && !isError && ingredients.length === 0 && <li className={styles.message}>No matching ingredient.</li>}

@@ -13,7 +13,7 @@
 .field small { color: var(--color-muted); font-weight: 400; }
 .password { position: relative; display: block; }
 .password input { padding-right: 50px; }
-.password button { position: absolute; top: 4px; right: 4px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 9px; background: transparent; }
+.password button { position: absolute; top: 0; right: 0; display: grid; width: 48px; height: 48px; place-items: center; border: 0; border-radius: 9px; background: transparent; }
 .error { margin: 10px 0 14px; color: var(--color-danger); font-size: .91rem; }
 .demo { margin-top: 9px; }
 .switch { margin: 22px 0 0; text-align: center; color: var(--color-muted); }

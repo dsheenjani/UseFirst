@@ -9,9 +9,9 @@
 .desktopNav a { padding: 10px 13px; color: var(--color-muted); border-radius: 10px; text-decoration: none; font-weight: 700; }
 .desktopNav a:hover, .desktopNav .active { color: var(--color-primary); background: var(--color-primary-soft); }
 .account { position: relative; margin-left: auto; }
-.accountButton { display: flex; min-height: 46px; align-items: center; gap: 8px; padding: 5px 10px; color: var(--color-text); border: 1px solid var(--color-border); border-radius: 12px; background: white; font-weight: 700; }
+.accountButton { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 5px 10px; color: var(--color-text); border: 1px solid var(--color-border); border-radius: 12px; background: white; font-weight: 700; }
 .menu { position: absolute; top: calc(100% + 10px); right: 0; display: grid; min-width: 230px; padding: 9px; border: 1px solid var(--color-border); border-radius: 14px; background: white; box-shadow: var(--shadow-card); }
-.menu a, .menu button { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 8px 10px; text-align: left; text-decoration: none; color: inherit; border: 0; border-radius: 8px; background: transparent; }
+.menu a, .menu button { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 8px 10px; text-align: left; text-decoration: none; color: inherit; border: 0; border-radius: 8px; background: transparent; }
 .menu a:hover, .menu button:hover { background: var(--color-bg); }
 .greeting { overflow: hidden; padding: 8px 10px; color: var(--color-muted); font-size: .79rem; text-overflow: ellipsis; white-space: nowrap; }
 .closeMenu { display: none !important; }

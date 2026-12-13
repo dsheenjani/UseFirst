@@ -9,6 +9,7 @@ export default function SegmentedControl({ label, options, value, onChange, name
           type="button"
           role="radio"
           aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
           className={value === option.value ? styles.selected : ''}
           onClick={() => onChange(option.value)}
           onKeyDown={(event) => {

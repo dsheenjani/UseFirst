@@ -55,7 +55,7 @@ export default function AuthPage({ mode }) {
           <h1>{isRegister ? 'Make yourself at home.' : 'Welcome back.'}</h1>
           <p>{isRegister ? 'Keep track of what you have and make the most of every ingredient.' : 'Your pantry and next good meal are waiting.'}</p>
         </div>
-        <form id="auth-form" onSubmit={submit} noValidate>
+        <form id="auth-form" tabIndex="-1" onSubmit={submit} noValidate>
           {isRegister && <label className={styles.field}>Your name<input autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} required minLength={2} maxLength={60} /></label>}
           <label className={styles.field}>Email address<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
           <label className={styles.field}>Password

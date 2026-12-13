@@ -9,4 +9,4 @@
 .meta span { display: inline-flex; align-items: center; gap: 5px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { padding: 4px 8px; color: #58544d; border-radius: var(--radius-pill); background: var(--color-bg); font-size: .75rem; text-transform: capitalize; }
-.link { display: inline-flex; min-height: 42px; align-items: center; gap: 7px; margin-top: 12px; color: var(--color-primary); text-decoration: none; font-weight: 800; }
+.link { display: inline-flex; min-height: 48px; align-items: center; gap: 7px; margin-top: 12px; color: var(--color-primary); text-decoration: none; font-weight: 800; }

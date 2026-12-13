@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, Clock3, Check, LoaderCircle, RefreshCw } from 'lucide-react';
+import { AlertCircle, ChevronLeft, ChevronRight, Clock3, Check, LoaderCircle, RefreshCw } from 'lucide-react';
 import styles from './Common.module.css';
 
 export function PageHeading({ title, description, actions }) {
@@ -12,7 +12,6 @@ export function PageHeading({ title, description, actions }) {
     </header>
   );
 }
-
 export function LoadingState({ label = 'Loading' }) {
   return (
     <div className={styles.loading} role="status" aria-label={label}>
@@ -116,8 +115,4 @@ export function Pagination({ pagination, page, onChange }) {
       </button>
     </nav>
   );
-}
-
-export function BackLink({ to = -1, children = 'Back' }) {
-  return <a className="back-link" href={typeof to === 'string' ? to : undefined} onClick={typeof to === 'number' ? (event) => { event.preventDefault(); window.history.back(); } : undefined}><ArrowLeft size={17} />{children}</a>;
 }

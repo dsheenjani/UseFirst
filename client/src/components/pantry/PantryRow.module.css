@@ -7,12 +7,12 @@
 .main p span { padding: 0 3px; }
 .main small { display: block; margin-top: 3px; color: var(--color-muted); }
 .actions { display: flex; align-items: center; gap: 4px; }
-.edit, .more { display: flex; min-height: 42px; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; color: var(--color-primary); border: 0; border-radius: 10px; background: transparent; text-decoration: none; font-weight: 700; }
+.edit, .more { display: flex; min-height: 48px; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; color: var(--color-primary); border: 0; border-radius: 10px; background: transparent; text-decoration: none; font-weight: 700; }
 .edit:hover, .more:hover { background: var(--color-bg); }
 .menuWrap { position: relative; }
-.more { width: 42px; color: var(--color-muted); }
+.more { width: 48px; color: var(--color-muted); }
 .menu { position: absolute; z-index: 5; top: calc(100% + 4px); right: 0; display: grid; min-width: 145px; padding: 5px; border: 1px solid var(--color-border); border-radius: 12px; background: white; box-shadow: var(--shadow-card); }
-.menu button { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 7px 9px; text-align: left; border: 0; border-radius: 8px; background: transparent; }
+.menu button { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 7px 9px; text-align: left; border: 0; border-radius: 8px; background: transparent; }
 .menu button:hover { background: var(--color-bg); }
 @media (max-width: 520px) {
   .row { align-items: flex-start; gap: 10px; padding: 12px; }

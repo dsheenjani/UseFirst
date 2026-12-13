@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { ChefHat, CircleUserRound, CookingPot, House, LogOut, Menu, Package, ShoppingBasket, X } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -19,6 +19,10 @@ export default function AppShell() {
   const menuRef = useRef(null);
   const accountButtonRef = useRef(null);
 
+  useEffect(() => {
+    if (menuOpen) menuRef.current?.querySelector('[role="menuitem"]:not(:disabled)')?.focus();
+  }, [menuOpen]);
+
   async function handleLogout() {
     try {
       await logout.mutateAsync();
@@ -38,11 +42,12 @@ export default function AppShell() {
             <NavLink to="/waste" className={({ isActive }) => isActive ? styles.active : ''}>Waste</NavLink>
           </nav>
           <div className={styles.account}>
-            <button ref={accountButtonRef} type="button" className={styles.accountButton} aria-expanded={menuOpen} aria-haspopup="menu" onClick={() => setMenuOpen(!menuOpen)}>
+            <button ref={accountButtonRef} type="button" className={styles.accountButton} aria-expanded={menuOpen} aria-controls="account-menu" aria-haspopup="menu" onClick={() => setMenuOpen(!menuOpen)}>
               <CircleUserRound size={20} /><span>{user?.name ?? 'Account'}</span><Menu size={17} />
             </button>
             {menuOpen && <div
               ref={menuRef}
+              id="account-menu"
               className={styles.menu}
               role="menu"
               onKeyDown={(event) => {
@@ -67,7 +72,7 @@ export default function AppShell() {
           </div>
         </div>
       </header>
-      <main id="main-content" className={styles.main}><Outlet /></main>
+      <main id="main-content" tabIndex="-1" className={styles.main}><Outlet /></main>
       <nav className={styles.bottomNav} aria-label="Main navigation">
         {primaryLinks.map(({ to, label, Icon, end }) => <NavLink key={to} to={to} end={end} className={({ isActive }) => isActive ? styles.bottomActive : ''}><Icon size={21} /><span>{label}</span></NavLink>)}
       </nav>

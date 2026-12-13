@@ -70,7 +70,8 @@ export default function RecipeDetailPage() {
       </header>
       <div className={styles.actions}>
         <button type="button" className="button button-primary" onClick={() => { setCookError([]); setDialog('cook'); }}><CookingPot size={18} />Cook this</button>
-        <button type="button" className="button button-secondary" disabled={!missingCount || mutations.addMissing.isPending} title={!missingCount ? 'You have everything needed for this recipe.' : undefined} onClick={addMissing}><ShoppingBasket size={18} />{mutations.addMissing.isPending ? 'Adding…' : 'Add missing to shopping'}</button>
+        <button type="button" className="button button-secondary" aria-describedby={!missingCount ? 'no-missing-items' : undefined} disabled={!missingCount || mutations.addMissing.isPending} title={!missingCount ? 'You have everything needed for this recipe.' : undefined} onClick={addMissing}><ShoppingBasket size={18} />{mutations.addMissing.isPending ? 'Adding…' : 'Add missing to shopping'}</button>
+        {!missingCount && <span id="no-missing-items" className={styles.noMissing}>You have everything needed for this recipe.</span>}
         {recipe.isMine && <Link to={`/recipes/${id}/edit`} className="button button-secondary"><Pencil size={17} />Edit</Link>}
         {recipe.isMine && <button type="button" className="button button-secondary" onClick={() => setDialog('delete')}><Trash2 size={17} />Delete</button>}
       </div>
