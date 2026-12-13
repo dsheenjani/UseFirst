@@ -222,6 +222,15 @@ The image directory also has a [screenshots index](docs/screenshots/README.md).
 
 Potential additions include user-defined ingredients, recipe scaling, expiry notifications, barcode entry, shared household kitchens, and nutrition data. These are not current features.
 
-## CodeZero status
+## CodeZero development experience
 
-Activity 1 — Architecture and request lifecycle — complete. The genuine CodeZero review was independently verified and found a confirmed account-cache isolation defect, which is fixed; duplicate pantry validation, waste aggregation semantics and CSRF posture were assessed and no unnecessary change was justified. Details are in [the CodeZero activity log](docs/codezero-activity-log.md). Activities 2–4 remain pending until genuine responses are supplied.
+All four genuine CodeZero repository reviews are complete:
+
+| Activity | Review outcome |
+|---|---|
+| 1 - Architecture and request lifecycles | Verified frontend/backend architecture and authentication flows; fixed account-cache isolation and stale-401 handling. |
+| 2 - Core algorithms and FEFO | Verified quantity, expiry, ranking and FEFO behavior; clarified documentation and added boundary regressions. |
+| 3 - Security and transaction integrity | Verified authentication, ownership and transactions; fixed concurrent shopping overflow and stale logout handling. |
+| 4 - Frontend and documentation review | Read-only review confirmed navigation, form, state, responsive, accessibility and documentation foundations. |
+
+Activity 4 did not execute tests or modify files. Detailed findings and actual verification results are recorded in [the CodeZero activity log](docs/codezero-activity-log.md).

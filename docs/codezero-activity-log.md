@@ -1,12 +1,8 @@
 # CodeZero activity log
 
-**Status: Pending applicant authentication.**
+**Status: All four genuine activities completed.**
 
-CodeZero 2.3.2 is installed. The extension exposes supported `CodeZero: Sign Out` and `CodeZero: Sign In` commands. A previous login hint/rate-limit issue has not been resolved through a confirmed Sheenjani-authenticated session.
-
-The Copilot CLI is independently installed and available, but it was not treated as evidence of CodeZero authentication. The Frigga sign-in flow, organisation selection and all four requested genuine activities remain pending.
-
-No activity has been recorded as completed, and no applicant participation has been claimed.
+CodeZero 2.3.2 was used for the four genuine repository reviews below. No activities were simulated or fabricated. Applicant-performed M1–M18 manual verification remains separate and outstanding until Sheenjani confirms it.
 
 ## Verified login repair context
 
@@ -51,7 +47,7 @@ No authentication code was weakened and no database reset or demo reseed was req
 - `docs/architecture.md` - documents stateless cookie auth, user lookup, cache boundaries and 401 handling.
 - `docs/codezero-activity-log.md` - records this genuine activity.
 
-**Tests:** Final client Vitest run passed 6 test files / 16 tests. The complete server and client run passed 56 server tests and 16 client tests (72 total). The Playwright M1-M18 suite passed 18/18 after the cache fix. Browser verification covered Demo login, Guest login, Demo-to-Guest account switching, Guest refresh/session persistence, and logout.
+**Tests:** At the Activity 1 completion point, client Vitest passed 6 test files / 16 tests. The complete server and client run passed 56 server tests and 16 client tests (72 total). The Playwright M1-M18 suite passed 18/18 after the cache fix. Browser verification covered Demo login, Guest login, Demo-to-Guest account switching, Guest refresh/session persistence, and logout.
 
 **Rejected recommendations:** No shared validation architecture refactor, no ranking formula change, no quantity summation in waste summaries, and no explicit CSRF architecture were justified at this stage.
 
@@ -81,7 +77,7 @@ No authentication code was weakened and no database reset or demo reseed was req
 **Unchanged and rejected:** No quantity-conversion, expiry, ranking or FEFO implementation change was needed. The pure FEFO function's contract remains responsible for needed-quantity validation and batch ordering, while the service filters expired stock and owns transactions.
 
 **Tests:** Focused domain/model suites passed 38/38. Focused pantry/recipe integration suites passed 11/11.
-Final server suite passed 67/67, client suite passed 16/16, and Playwright passed 18/18. Production build passed.
+At the Activity 2 completion point, the server suite passed 67/67 and the client suite passed 16/16; Playwright passed 18/18 and production build passed.
 
 ## Activity 3 - Backend security, transactions and data integrity
 
@@ -99,3 +95,21 @@ Final server suite passed 67/67, client suite passed 16/16, and Playwright passe
 **JWT limitation documented:** Logout clears the browser cookie only; it cannot revoke a copied JWT before its normal expiry.
 
 **Independent regressions:** Added concurrent shopping overflow and first-create tests, concurrent shopping transfer test, concurrent cooking and duplicate-recipe tests, repeated-discard test, malformed/expired/invalid-signature/invalid-subject/nonexistent-user JWT tests, and stale-logout epoch coverage.
+
+**Final verified baseline:** Server 74/74, client 17/17, total 91/91, Playwright 18/18, production build passed, and dependency audits reported zero vulnerabilities.
+
+## Activity 4 - Frontend and documentation review
+
+**Status: Complete. Genuine read-only CodeZero review; no tests or files were executed or modified during this activity.**
+
+**Verified observations:**
+
+- React Router 7 separates public auth pages from protected application routes, with desktop and mobile navigation implemented in `client/src/App.jsx` and `client/src/components/layout/AppShell.jsx`.
+- Pantry and auth forms combine local input feedback with authoritative server validation.
+- Shared UI components provide loading, empty, error, retry, pagination, alert and toast states.
+- Responsive CSS provides a five-item bottom navigation below 900 px, safe-area inset handling and reduced-motion support.
+- Accessibility foundations include skip links, named landmarks, ARIA menu and combobox controls, live regions, progress values and keyboard account-menu navigation. This is a source review, not an accessibility certification.
+- TanStack Query uses a shared QueryClient, 30-second stale time, resource-oriented query keys, mutation invalidation and the session cache boundary.
+- README, architecture and test documentation broadly match the implementation and explain setup, models, algorithms, transactions and session behavior.
+
+**Applicant verification:** Independent manual M1–M18 verification remains outstanding and is not claimed in this activity.
