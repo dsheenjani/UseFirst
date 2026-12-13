@@ -1,0 +1,47 @@
+import { useEffect } from 'react';
+import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import AuthPage from './components/auth/AuthPage.jsx';
+import AppShell from './components/layout/AppShell.jsx';
+import { ProtectedRoute, PublicOnlyRoute } from './components/common/ProtectedRoute.jsx';
+import { ToastProvider } from './components/common/Toast.jsx';
+import { setUnauthorizedHandler } from './api/http.js';
+import styles from './pages/NotFoundPage.module.css';
+import HomePage from './pages/HomePage.jsx';
+
+function NotFound() {
+  return <main className={styles.notFound}><h1>That page isn’t here.</h1><p>Let’s get you back to your kitchen.</p><Link className="button button-primary" to="/">Go to home</Link></main>;
+}
+
+function RoutesContent() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      queryClient.setQueryData(['me'], null);
+      if (!['/login', '/register'].includes(window.location.pathname)) navigate('/login', { replace: true });
+    });
+    return () => setUnauthorizedHandler(() => {});
+  }, [navigate, queryClient]);
+
+  return (
+    <Routes>
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/register" element={<AuthPage mode="register" />} />
+      </Route>
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppShell />}>
+          <Route index element={<HomePage />} />
+        </Route>
+      </Route>
+      <Route path="/404" element={<NotFound />} />
+      <Route path="*" element={<Navigate to="/404" replace />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return <ToastProvider><RoutesContent /></ToastProvider>;
+}

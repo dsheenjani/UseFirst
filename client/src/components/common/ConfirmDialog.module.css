@@ -1,0 +1,7 @@
+.dialog { width: min(480px, calc(100vw - 28px)); max-height: min(88vh, 760px); padding: 0; border: 1px solid var(--color-border); border-radius: 18px; color: var(--color-text); background: white; box-shadow: 0 25px 90px rgb(22 28 24 / 22%); }
+.dialog::backdrop { background: rgb(36 34 29 / 42%); backdrop-filter: blur(2px); }
+.content { position: relative; padding: 26px; }
+.content h2 { margin: 0 38px 6px 0; font-size: 1.28rem; }
+.content p { margin: 0 0 18px; color: var(--color-muted); }
+.close { position: absolute; top: 16px; right: 16px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 10px; background: transparent; }
+.actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 24px; }

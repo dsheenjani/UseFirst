@@ -4,14 +4,17 @@
   "private": true,
   "description": "A kitchen inventory and recipe assessment app",
   "scripts": {
-    "install:all": "npm --prefix server install",
-    "dev": "npm --prefix server run dev",
+    "install:all": "node scripts/run-command.mjs install-all",
+    "dev": "concurrently --kill-others --names server,client \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "start": "npm --prefix server start",
     "seed": "npm --prefix server run seed",
     "seed:reference": "npm --prefix server run seed:reference",
-    "test": "npm --prefix server test",
+    "test": "node scripts/run-command.mjs test",
     "test:watch": "npm --prefix server run test:watch",
-    "build": "npm --prefix server run build",
+    "build": "node scripts/run-command.mjs build",
     "check:db": "npm --prefix server run db:check"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

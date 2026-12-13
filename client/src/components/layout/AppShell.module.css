@@ -1,0 +1,31 @@
+.app { min-height: 100vh; }
+.skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-160%); color: white; border-radius: 8px; background: #2b2a28; }
+.skip:focus { transform: translateY(0); }
+.header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--color-border); background: rgb(255 255 255 / 94%); backdrop-filter: blur(14px); }
+.headerInner { display: flex; max-width: 1160px; height: 74px; align-items: center; gap: 30px; margin: 0 auto; padding: 0 24px; }
+.brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; text-decoration: none; font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; }
+.brandMark { display: grid; width: 35px; height: 35px; place-items: center; color: white; border-radius: 11px; background: var(--color-primary); }
+.desktopNav { display: flex; flex: 1; align-items: center; gap: 5px; }
+.desktopNav a { padding: 10px 13px; color: var(--color-muted); border-radius: 10px; text-decoration: none; font-weight: 700; }
+.desktopNav a:hover, .desktopNav .active { color: var(--color-primary); background: var(--color-primary-soft); }
+.account { position: relative; margin-left: auto; }
+.accountButton { display: flex; min-height: 46px; align-items: center; gap: 8px; padding: 5px 10px; color: var(--color-text); border: 1px solid var(--color-border); border-radius: 12px; background: white; font-weight: 700; }
+.menu { position: absolute; top: calc(100% + 10px); right: 0; display: grid; min-width: 230px; padding: 9px; border: 1px solid var(--color-border); border-radius: 14px; background: white; box-shadow: var(--shadow-card); }
+.menu a, .menu button { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 8px 10px; text-align: left; text-decoration: none; color: inherit; border: 0; border-radius: 8px; background: transparent; }
+.menu a:hover, .menu button:hover { background: var(--color-bg); }
+.greeting { overflow: hidden; padding: 8px 10px; color: var(--color-muted); font-size: .79rem; text-overflow: ellipsis; white-space: nowrap; }
+.closeMenu { display: none !important; }
+.main { max-width: 1160px; min-height: calc(100vh - 74px); margin: 0 auto; padding: 34px 24px 60px; }
+.bottomNav { display: none; }
+@media (max-width: 899px) {
+  .headerInner { height: 62px; justify-content: space-between; padding: 0 16px; }
+  .desktopNav { display: none; }
+  .account { margin-left: auto; }
+  .accountButton span { display: none; }
+  .closeMenu { display: flex !important; }
+  .main { min-height: calc(100vh - 130px); padding: 26px 16px 110px; }
+  .bottomNav { position: fixed; z-index: 15; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: repeat(5, 1fr); min-height: 68px; padding: 7px max(8px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); border-top: 1px solid var(--color-border); background: rgb(255 255 255 / 97%); }
+  .bottomNav a { display: flex; min-width: 48px; min-height: 48px; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: var(--color-muted); border-radius: 11px; text-decoration: none; font-size: .72rem; font-weight: 700; }
+  .bottomNav .bottomActive { color: var(--color-primary); background: var(--color-primary-soft); }
+}
+@media (min-width: 900px) { .main { padding-top: 42px; } }

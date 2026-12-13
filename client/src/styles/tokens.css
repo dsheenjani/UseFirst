@@ -1,0 +1,23 @@
+:root {
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: #2b2a28;
+  background: #fbf8f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --color-bg: #fbf8f3;
+  --color-surface: #fff;
+  --color-text: #2b2a28;
+  --color-muted: #6b665f;
+  --color-border: #e8e1d6;
+  --color-primary: #2f7d4f;
+  --color-primary-hover: #25643f;
+  --color-primary-soft: #e3f2e8;
+  --color-warning: #8a4b00;
+  --color-warning-soft: #fff0d1;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fde4e1;
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 8px 26px rgb(70 56 33 / 6%);
+}
