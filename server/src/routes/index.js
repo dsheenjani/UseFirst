@@ -14,11 +14,10 @@ const router = Router();
 router.use('/health', healthRoutes);
 router.use('/config', configRoutes);
 router.use('/auth', authRoutes);
-router.use(authenticate);
-router.use('/ingredients', ingredientRoutes);
-router.use('/pantry', pantryRoutes);
-router.use('/recipes', recipeRoutes);
-router.use('/shopping', shoppingRoutes);
-router.use('/waste', wasteRoutes);
+router.use('/ingredients', authenticate, ingredientRoutes);
+router.use('/pantry', authenticate, pantryRoutes);
+router.use('/recipes', authenticate, recipeRoutes);
+router.use('/shopping', authenticate, shoppingRoutes);
+router.use('/waste', authenticate, wasteRoutes);
 
 export default router;

@@ -10,7 +10,7 @@ try {
     process.stdout.write(`UseFirst API listening on port ${env.PORT}\n`);
   });
 } catch (error) {
-  process.stderr.write(`Unable to start server: ${error.message}\n`);
+  process.stderr.write('Unable to connect to MongoDB. Check MONGODB_URI and network access.\n');
   process.exitCode = 1;
 }
 

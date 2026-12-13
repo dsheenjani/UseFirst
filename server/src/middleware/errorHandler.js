@@ -32,8 +32,5 @@ export default function errorHandler(error, req, res, next) {
     },
   };
   if (appError.details !== undefined) payload.error.details = appError.details;
-  if (env.NODE_ENV !== 'production' && appError.status === 500) {
-    console.error(error);
-  }
   res.status(appError.status).json(payload);
 }

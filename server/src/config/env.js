@@ -10,7 +10,7 @@ const envSchema = z.object({
     'must be a MongoDB connection URI',
   ),
   JWT_SECRET: z.string().min(32, 'must be at least 32 characters'),
-  JWT_EXPIRES_IN: z.string().min(1).default('7d'),
+  JWT_EXPIRES_IN: z.string().regex(/^[1-9]\d*[smhd]$/).default('7d'),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
   APP_TIMEZONE: z.string().refine((value) => IANAZone.isValidZone(value), 'must be a valid IANA timezone').default('Asia/Kolkata'),
   USE_SOON_DAYS: z.coerce.number().int().min(0).max(365).default(3),
