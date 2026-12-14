@@ -193,7 +193,7 @@ Current automated results: server **13 test files / 74 tests passed**; client **
 
 ## Screenshots
 
-Genuine browser screenshots are stored in `docs/screenshots/`.
+Browser screenshots are stored in `docs/screenshots/`.
 
 | Screen | Image |
 |---|---|
