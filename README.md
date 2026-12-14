@@ -224,7 +224,7 @@ Potential additions include user-defined ingredients, recipe scaling, expiry not
 
 ## CodeZero development experience
 
-All four genuine CodeZero repository reviews are complete:
+All four CodeZero repository reviews are:
 
 | Activity | Review outcome |
 |---|---|
