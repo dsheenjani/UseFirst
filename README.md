@@ -210,9 +210,6 @@ The following screenshots showcase UseFirst's core features, user interface, and
 ### Waste Insights
 ![Waste Insights](docs/screenshots/waste.png)
 
-### Mobile Dashboard
-<img src="docs/screenshots/mobile-dashboard.png" alt="Mobile Dashboard" width="320">
-
 [View screenshots directory](docs/screenshots/)
 
 ## Known limitations
