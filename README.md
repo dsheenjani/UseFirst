@@ -193,18 +193,27 @@ Current automated results: server **13 test files / 74 tests passed**; client **
 
 ## Screenshots
 
-Browser screenshots are stored in `docs/screenshots/`.
+The following screenshots showcase UseFirst's core features, user interface, and responsive design.
 
-| Screen | Image |
-|---|---|
-| Dashboard | [dashboard.png](docs/screenshots/dashboard.png) |
-| Dashboard on mobile | [mobile-dashboard.png](docs/screenshots/mobile-dashboard.png) |
-| Pantry | [pantry.png](docs/screenshots/pantry.png) |
-| Cooking | [cook.png](docs/screenshots/cook.png) |
-| Shopping | [shopping.png](docs/screenshots/shopping.png) |
-| Waste insights | [waste.png](docs/screenshots/waste.png) |
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
 
-The image directory also has a [screenshots index](docs/screenshots/README.md).
+### Pantry Management
+![Pantry Management](docs/screenshots/pantry.png)
+
+### Recipe and Cooking
+![Recipe and Cooking](docs/screenshots/cook.png)
+
+### Shopping List
+![Shopping List](docs/screenshots/shopping.png)
+
+### Waste Insights
+![Waste Insights](docs/screenshots/waste.png)
+
+### Mobile Dashboard
+<img src="docs/screenshots/mobile-dashboard.png" alt="Mobile Dashboard" width="320">
+
+[View screenshots directory](docs/screenshots/)
 
 ## Known limitations
 
